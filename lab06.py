@@ -1,4 +1,14 @@
+"""Лабораторная работа №6. Классы, состояние и интерфейс объекта.
+
+Вариант 1. Замена компонента: replace_component(self, old, new) -> int.
+"""
+
 import sys
+
+# ---------------------------------------------------------------------------
+# 1. Подготовительный эксперимент: общий список
+# ---------------------------------------------------------------------------
+
 
 class DraftComputer:
     components: list[str] = []
@@ -40,6 +50,9 @@ def experiment_shared_list() -> None:
     print(alias is f1)
 
 
+# ---------------------------------------------------------------------------
+# 2. Практикум: экземпляр, метод и состояние
+# ---------------------------------------------------------------------------
 
 
 def experiment_methods_and_state() -> None:
@@ -115,8 +128,12 @@ class Computer:
         self._components.append(cleaned)
 
     def replace_component(self, old: str, new: str) -> int:
-       
+        """Заменяет все точные вхождения old на new.
 
+        Возвращает количество замен. Порядок и количество компонентов
+        сохраняются. Если old и new совпадают после нормализации, список
+        не меняется, но число совпадений возвращается.
+        """
         old_c = self._validate_component(old)
         new_c = self._validate_component(new)
         count = 0
@@ -324,3 +341,10 @@ def experiment_slots() -> None:
     print("getsizeof(Regular):", sys.getsizeof(r))
     print("getsizeof(Slotted):", sys.getsizeof(s))
     print("getsizeof(r.__dict__):", sys.getsizeof(r.__dict__))
+
+
+if __name__ == "__main__":
+    experiment_shared_list()
+    experiment_methods_and_state()
+    run_tests()
+    experiment_slots()
